@@ -6,7 +6,7 @@
   <link href="https://pairs-vip.github.io/atom.xml" rel="self"/>
   
   <link href="https://pairs-vip.github.io/"/>
-  <updated>2026-11-25T09:42:22.902Z</updated>
+  <updated>2026-12-17T07:28:58.928Z</updated>
   <id>https://pairs-vip.github.io/</id>
   
   <author>
@@ -15,6 +15,35 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>KingBase数据库更换证书</title>
+    <link href="https://pairs-vip.github.io/2026/12/17/KingBase%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9B%B4%E6%8D%A2%E8%AF%81%E4%B9%A6/"/>
+    <id>https://pairs-vip.github.io/2026/12/17/KingBase%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9B%B4%E6%8D%A2%E8%AF%81%E4%B9%A6/</id>
+    <published>2026-12-17T10:00:00.000Z</published>
+    <updated>2026-12-17T07:28:58.928Z</updated>
+    
+    <content type="html"><![CDATA[<h1 id="kingbase数据库更换证书">KingBase数据库更换证书<a title="#kingbase数据库更换证书" href="#kingbase数据库更换证书"></a></h1><h2 id="1.-定位安装路径并替换证书">1. 定位安装路径并替换证书<a title="#1.-定位安装路径并替换证书" href="#1.-定位安装路径并替换证书"></a></h2><p>找到金仓数据库安装路径，例如：</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/opt/Kingbase/ES/V8/KESRealPro/V008R006C008B0014/</span><br></pre></td></tr></table></figure><p>该目录下存在 <code>license.dat</code> 文件，使用新的证书文件替换该文件。</p><h2 id="2.-修改license文件属主">2. 修改license文件属主<a title="#2.-修改license文件属主" href="#2.-修改license文件属主"></a></h2><p>使用 <code>root</code> 用户将 <code>license.dat</code> 的属主修改为 <code>kingbase</code> 用户（<code>kingbase</code> 用户直接 <code>chown</code> 会提示「不允许的操作」）。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">su root</span><br><span class="line"><span class="built_in">chown</span> kingbase:kingbase license.dat</span><br></pre></td></tr></table></figure><h2 id="3.-切换kingbase用户进入bin目录">3. 切换kingbase用户进入bin目录<a title="#3.-切换kingbase用户进入bin目录" href="#3.-切换kingbase用户进入bin目录"></a></h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># kingbase数据库bin目录一般位于：/opt/Kingbase/ES/V8/KESRealPro/V008R006C008B0014/Server/bin</span></span><br><span class="line">su kingbase</span><br><span class="line"><span class="built_in">cd</span> /opt/Kingbase/ES/V8/KESRealPro/V008R006C008B0014/Server/bin</span><br></pre></td></tr></table></figure><h2 id="4.-重启金仓数据库">4. 重启金仓数据库<a title="#4.-重启金仓数据库" href="#4.-重启金仓数据库"></a></h2><p>使用bin目录下的 <code>sys_ctl</code> 命令重启金仓数据库：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># -D 指定金仓数据目录，一般位于 /opt/Kingbase/ES/V8/data</span></span><br><span class="line">sys_ctl -D /opt/Kingbase/ES/V8/data restart</span><br></pre></td></tr></table></figure><p><img src="https://cdn.jsdelivr.net/gh/pairs-vip/source-pairs-vip.github.io@main/static_resource/kingbase_license/kingbase_replace_license.png" alt="KingBase数据库更换证书" loading="lazy" class="φbp"></p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h1 id=&quot;kingbase数据库更换证书&quot;&gt;KingBase数据库更换证书&lt;a title=&quot;#kingbase数据库更换证书&quot; href=&quot;#kingbase数据库更换证书&quot;&gt;&lt;/a&gt;&lt;/h1&gt;
+&lt;h2 id=&quot;1.-定位安装路径并替换证书&quot;&gt;1. 定位安装路径并替换证书</summary>
+      
+    
+    
+    
+    <category term="ops" scheme="https://pairs-vip.github.io/categories/ops/"/>
+    
+    
+    <category term="kingbase" scheme="https://pairs-vip.github.io/tags/kingbase/"/>
+    
+    <category term="linux" scheme="https://pairs-vip.github.io/tags/linux/"/>
+    
+    <category term="ops" scheme="https://pairs-vip.github.io/tags/ops/"/>
+    
+  </entry>
   
   <entry>
     <title>算法基础学习笔记</title>
